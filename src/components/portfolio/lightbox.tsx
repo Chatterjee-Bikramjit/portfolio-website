@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, Maximize2, Minimize2, X, ZoomI
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { Media } from "@/content/types";
-import { cn, isUnoptimizedImage } from "@/lib/utils";
+import { cn, isUnoptimizedImage, withBase } from "@/lib/utils";
 
 const ZOOM_LEVELS = [1, 1.5, 2, 3];
 
@@ -17,17 +17,17 @@ function Slide({ media, zoom }: { media: Media; zoom: number }) {
       return (
         <div className={cn("h-full w-full", zoom > 1 ? "overflow-auto" : "overflow-hidden")}>
           <div className="relative transition-[width,height] duration-200" style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}>
-            <Image src={media.src} alt={media.alt} fill sizes="100vw" quality={90} unoptimized={isUnoptimizedImage(media.src)} className="object-contain" />
+            <Image src={withBase(media.src)} alt={media.alt} fill sizes="100vw" quality={90} unoptimized={isUnoptimizedImage(media.src)} className="object-contain" />
           </div>
         </div>
       );
     case "video":
       return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3">
-          <video controls playsInline preload="metadata" poster={media.poster} className="max-h-[75dvh] w-full max-w-5xl rounded-xl bg-black" aria-label={media.title}>
-            <source src={media.src} />
+          <video controls playsInline preload="metadata" poster={media.poster && withBase(media.poster)} className="max-h-[75dvh] w-full max-w-5xl rounded-xl bg-black" aria-label={media.title}>
+            <source src={withBase(media.src)} />
             {media.captions?.map((c) => (
-              <track key={c.src} kind="captions" src={c.src} srcLang={c.srclang} label={c.label} default={c.default} />
+              <track key={c.src} kind="captions" src={withBase(c.src)} srcLang={c.srclang} label={c.label} default={c.default} />
             ))}
             Your browser does not support embedded video.
           </video>
@@ -54,8 +54,8 @@ function Slide({ media, zoom }: { media: Media; zoom: number }) {
     case "pdf":
       return (
         <div className="flex h-full w-full flex-col items-center gap-3">
-          <iframe src={media.src} title={media.title} className="h-full w-full max-w-5xl flex-1 rounded-xl bg-white" />
-          <a href={media.src} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline">
+          <iframe src={withBase(media.src)} title={media.title} className="h-full w-full max-w-5xl flex-1 rounded-xl bg-white" />
+          <a href={withBase(media.src)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline">
             Open PDF in a new tab <ExternalLink className="size-4" aria-hidden="true" />
           </a>
         </div>

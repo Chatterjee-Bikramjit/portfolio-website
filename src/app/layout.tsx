@@ -5,6 +5,7 @@ import { MobileHeader } from "@/components/layout/mobile-header";
 import { NavRail } from "@/components/layout/nav-rail";
 import { Providers } from "@/components/providers";
 import { site } from "@/content/site";
+import { defaultOgImages } from "@/lib/seo";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -26,8 +27,9 @@ export const metadata: Metadata = {
     title: site.seo.title,
     description: site.seo.description,
     locale: "en_US",
+    images: defaultOgImages,
   },
-  twitter: { card: "summary_large_image", title: site.seo.title, description: site.seo.description },
+  twitter: { card: "summary_large_image", title: site.seo.title, description: site.seo.description, images: defaultOgImages },
   robots: { index: true, follow: true },
 };
 

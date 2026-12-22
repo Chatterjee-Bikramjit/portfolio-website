@@ -8,13 +8,14 @@ import { useRef, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { categories } from "@/content/portfolio";
 import type { Experience } from "@/content/types";
+import { withBase } from "@/lib/utils";
 
 function Monogram({ item, size = "md" }: { item: Experience; size?: "md" | "lg" }) {
   const cls = size === "lg" ? "size-16 text-xl rounded-2xl" : "size-14 text-lg rounded-2xl";
   if (item.logo)
     return (
       <span className={`relative shrink-0 overflow-hidden bg-white ${cls}`}>
-        <Image src={item.logo} alt={`${item.company} logo`} fill sizes="64px" className="object-contain p-2" />
+        <Image src={withBase(item.logo)} alt={`${item.company} logo`} fill sizes="64px" className="object-contain p-2" />
       </span>
     );
   const initials = item.company

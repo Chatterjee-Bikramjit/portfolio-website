@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 type Status = { kind: "idle" } | { kind: "success" } | { kind: "error"; message: string };
 
+const MIN_FILL_TIME_MS = 3000;
 const timeOnPageMs = () => Math.round(performance.now());
 
 const inputCls =
@@ -70,19 +71,30 @@ export function ContactForm() {
     mode: "onTouched",
   });
 
-  const onSubmit = async (values: ContactInput) => {
+  const onSubmit = async ({ company, ...values }: ContactInput) => {
     setStatus({ kind: "idle" });
+    // Honeypot filled or submitted instantly → almost certainly a bot: show success, send nothing.
+    if (company || timeOnPageMs() < MIN_FILL_TIME_MS) {
+      reset();
+      setStatus({ kind: "success" });
+      return;
+    }
+    if (!site.contact.formspreeId) {
+      setStatus({ kind: "error", message: "The contact form isn't connected yet. Please email me directly:" });
+      return;
+    }
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`https://formspree.io/f/${site.contact.formspreeId}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        // Time on page, used server-side to discard instant bot submissions.
-        body: JSON.stringify({ ...values, elapsedMs: timeOnPageMs() }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...values, _replyto: values.email, _subject: `Portfolio enquiry from ${values.name}`, _gotcha: "" }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; fieldErrors?: Partial<Record<keyof ContactInput, string[]>> };
       if (!res.ok) {
-        Object.entries(data.fieldErrors ?? {}).forEach(([k, v]) => v?.[0] && setError(k as keyof ContactInput, { message: v[0] }));
-        setStatus({ kind: "error", message: data.error ?? "Something went wrong. Please try again." });
+        const data = (await res.json().catch(() => ({}))) as { errors?: { field?: string; message?: string }[] };
+        data.errors?.forEach((e) => {
+          if (e.field && e.field in ids && e.message) setError(e.field as keyof typeof ids, { message: e.message });
+        });
+        setStatus({ kind: "error", message: "Your message couldn't be sent right now. Please try again or email me directly:" });
         return;
       }
       reset();

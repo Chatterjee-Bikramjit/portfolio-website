@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/portfolio/breadcrumbs";
 import { ProjectGrid } from "@/components/portfolio/project-grid";
 import { categories } from "@/content/portfolio";
 import { getCategory, getProjectsByCategory } from "@/lib/portfolio";
+import { defaultOgImages } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[catego
     title: `${cat.title} — Portfolio`,
     description: cat.description,
     alternates: { canonical: `/portfolio/${cat.slug}` },
-    openGraph: { title: `${cat.title} — Portfolio`, description: cat.description, url: `/portfolio/${cat.slug}` },
+    openGraph: { title: `${cat.title} — Portfolio`, description: cat.description, url: `/portfolio/${cat.slug}`, images: defaultOgImages },
   };
 }
 

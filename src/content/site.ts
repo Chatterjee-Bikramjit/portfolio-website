@@ -30,6 +30,9 @@ export const site = {
     ],
   },
 
+  /** Social sharing preview (1200×630) under /public. */
+  ogImage: { src: "/images/og-image.png", alt: "Bikramjit Chatterjee — Lead Designer · UX & Creative Strategist" },
+
   /** Profile photo under /public. Replace the file or change the path. */
   photo: { src: "/images/profile.jpg", alt: "Portrait of Bikramjit Chatterjee" },
 
@@ -45,6 +48,12 @@ export const site = {
     phone: "",
     /** Calendly or Microsoft Bookings URL. When empty, "Schedule a Call" falls back to email. */
     schedulingUrl: "",
+    /**
+     * Formspree form ID — the part after https://formspree.io/f/ (e.g. "xyzabcd").
+     * Create a free form at https://formspree.io. This ID is public by design (it is not a secret).
+     * When empty, the form asks visitors to email you directly instead of pretending to send.
+     */
+    formspreeId: "",
   },
 
   /** Only verified profile links. Empty links are hidden. */

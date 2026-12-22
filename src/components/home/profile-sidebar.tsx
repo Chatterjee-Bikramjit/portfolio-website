@@ -4,7 +4,7 @@ import { SocialLinks } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button";
 import { certifications, education, quickFacts, sidebarSkills } from "@/content/profile";
 import { site } from "@/content/site";
-import { cn } from "@/lib/utils";
+import { cn, withBase } from "@/lib/utils";
 
 /** Left profile panel (desktop ≥1280px), inspired by the reference layout. */
 export function ProfileSidebar() {
@@ -20,7 +20,7 @@ export function ProfileSidebar() {
         <div className="flex flex-col items-center text-center">
           <div className="relative">
             <div className="relative size-32 overflow-hidden rounded-full ring-4 ring-accent-soft">
-              <Image src={site.photo.src} alt={site.photo.alt} fill sizes="128px" className="scale-[1.04] object-cover" />
+              <Image src={withBase(site.photo.src)} alt={site.photo.alt} fill sizes="128px" className="scale-[1.04] object-cover" />
             </div>
             <span className="absolute right-2 bottom-2 size-4 rounded-full border-[3px] border-surface bg-accent" aria-hidden="true" />
           </div>
@@ -67,7 +67,7 @@ export function ProfileSidebar() {
           </ul>
         </div>
 
-        <a href={site.resume.href} download={site.resume.fileName} className={cn(buttonVariants({ size: "lg" }), "mt-7 w-full")}>
+        <a href={withBase(site.resume.href)} download={site.resume.fileName} className={cn(buttonVariants({ size: "lg" }), "mt-7 w-full")}>
           <Download aria-hidden="true" /> Download CV
         </a>
       </div>

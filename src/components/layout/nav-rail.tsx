@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/content/site";
 import { useActiveSection } from "@/lib/use-active-section";
-import { cn } from "@/lib/utils";
+import { cn, withBase } from "@/lib/utils";
 import { navItems } from "./nav-items";
 
 /** Desktop navigation (≥1024px): fixed vertical rail on the right with labels, active indicator, theme toggle and resume download. */
@@ -64,7 +64,7 @@ export function NavRail() {
         <div className="flex flex-col items-center gap-3">
           <ThemeToggle />
           <a
-            href={site.resume.href}
+            href={withBase(site.resume.href)}
             download={site.resume.fileName}
             className="flex w-20 flex-col items-center gap-1 rounded-2xl py-2 text-[11px] font-medium text-muted transition-colors hover:text-accent-ink"
           >

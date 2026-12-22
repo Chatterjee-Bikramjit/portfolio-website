@@ -12,6 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { getAllProjects } from "@/content/portfolio";
 import type { CaseStudy, CaseStudySection } from "@/content/types";
 import { getCategory, getProject, getProjectsByCategory, projectHref } from "@/lib/portfolio";
+import { absoluteUrl, defaultOgImages } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -24,12 +25,15 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[catego
   const { category, project } = await params;
   const p = getProject(category, project);
   if (!p) return {};
-  const image = p.thumbnail && !p.thumbnail.src.endsWith(".svg") ? [{ url: p.thumbnail.src, alt: p.thumbnail.alt }] : undefined;
+  const image =
+    p.thumbnail && !p.thumbnail.src.endsWith(".svg")
+      ? [{ url: p.thumbnail.src.startsWith("/") ? absoluteUrl(p.thumbnail.src) : p.thumbnail.src, alt: p.thumbnail.alt }]
+      : defaultOgImages;
   return {
     title: p.title,
     description: p.summary,
     alternates: { canonical: projectHref(p) },
-    openGraph: { title: p.title, description: p.summary, url: projectHref(p), ...(image ? { images: image } : {}) },
+    openGraph: { title: p.title, description: p.summary, url: projectHref(p), images: image },
     robots: p.isPlaceholder ? { index: false, follow: true } : undefined,
   };
 }

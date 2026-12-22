@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/content/site";
 import { useActiveSection } from "@/lib/use-active-section";
-import { cn } from "@/lib/utils";
+import { cn, withBase } from "@/lib/utils";
 import { navItems } from "./nav-items";
 
 /** Mobile & tablet navigation (<1024px): sticky top bar + accessible slide-in menu (focus trap, Escape to close). */
@@ -73,7 +73,7 @@ export function MobileHeader() {
                 </nav>
                 <div className="mt-auto flex flex-col gap-3">
                   <ThemeToggle showLabel className="justify-start px-4" />
-                  <a href={site.resume.href} download={site.resume.fileName} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
+                  <a href={withBase(site.resume.href)} download={site.resume.fileName} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
                     <Download aria-hidden="true" /> Download Resume
                   </a>
                 </div>

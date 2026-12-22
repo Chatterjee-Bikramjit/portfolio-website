@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Sample placeholder image">
+<rect width="1600" height="1000" fill="#EEEEEE"/>
+<rect x="420" y="110" width="760" height="780" rx="36" fill="#FFFFFF" stroke="#393E46" stroke-opacity=".12" stroke-width="3"/>
+<rect x="480" y="180" width="640" height="260" rx="20" fill="#00ADB5" opacity=".2"/>
+<circle cx="800" cy="310" r="70" fill="#00ADB5"/>
+<rect x="480" y="480" width="460" height="28" rx="14" fill="#393E46" opacity=".7"/>
+<rect x="480" y="530" width="560" height="20" rx="10" fill="#393E46" opacity=".3"/>
+<rect x="480" y="568" width="520" height="20" rx="10" fill="#393E46" opacity=".3"/>
+<rect x="480" y="640" width="240" height="64" rx="32" fill="#00ADB5"/>
+<rect x="40" y="900" width="720" height="64" rx="32" fill="#393E46" opacity=".9"/>
+<text x="400" y="942" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#EEEEEE" letter-spacing="2">SAMPLE PLACEHOLDER · LAYOUT</text>
+</svg>

@@ -9,6 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "export:pages": "node scripts/export-pages.mjs",
+    "preview:pages": "node scripts/preview-pages.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

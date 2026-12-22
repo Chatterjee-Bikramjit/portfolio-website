@@ -7,9 +7,10 @@ Personal portfolio for a Lead Designer (UX/UI, brand, executive communications, 
 - Light/dark theme (system default, manual toggle, remembered, animated circular reveal)
 - Interactive experience cards with an accessible detail modal (keyboard, Esc, focus return)
 - Portfolio: 15-category carousel (arrows, swipe, keyboard) → category galleries with filters → project pages with case-study sections, full-screen lightbox (zoom, prev/next, swipe, fullscreen, video, embeds, PDF)
-- Contact form with validation, spam protection and server-side email delivery (Resend or Formspree)
+- Contact form with validation and spam protection, delivered by Formspree (works on static hosting)
 - SEO: metadata, Open Graph image, sitemap, robots.txt, JSON-LD (Person + breadcrumbs)
 - WCAG 2.2 AA colour contrast, semantic landmarks, skip link, visible focus, reduced-motion support
+- **Publishes as plain static HTML** to GitHub Pages from the `docs/` folder
 
 ---
 
@@ -19,17 +20,51 @@ Requires **Node.js 20.9+** (tested with Node 24 LTS).
 
 ```bash
 npm install
-cp .env.example .env.local   # optional — only needed for the contact form
 npm run dev                  # http://localhost:3000
 ```
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm start` | Serve the production build |
+| `npm run dev` | Development server (edit and see changes live) |
+| `npm run export:pages` | **Generate the static HTML site into `docs/`** for GitHub Pages |
+| `npm run preview:pages` | Preview `docs/` exactly as GitHub Pages serves it → http://localhost:4000/portfolio-website/ |
+| `npm run build` / `npm start` | Next.js server build (only for Vercel-style hosting) |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
+
+---
+
+## 1a. Publish on GitHub Pages (static HTML)
+
+The `docs/` folder contains the complete website as plain HTML, CSS, JavaScript, images and the resume PDF — no server needed.
+`src/` is the editable source; `docs/` is generated from it.
+
+**Every time you change content:**
+
+```bash
+npm run export:pages        # regenerates docs/
+npm run preview:pages       # optional: check it at http://localhost:4000/portfolio-website/
+git add -A
+git commit -m "Update portfolio"
+git push
+```
+
+**One-time GitHub setup:** repository → **Settings → Pages** → *Build and deployment* → Source: **Deploy from a branch** → Branch: **main**, folder: **/docs** → Save.
+The site goes live at **https://chatterjee-bikramjit.github.io/portfolio-website/** (first deploy takes a minute or two).
+
+> **Private repositories:** GitHub Pages for a *private* repository requires a paid plan (GitHub Pro, Team or Enterprise). On the free plan the repository must be **public** to use Pages. Either way, the published website itself is public.
+
+**Custom domain** (e.g. `bikramjitchatterjee.com`):
+
+```bash
+npm run export:pages -- --base-path= --site-url=https://bikramjitchatterjee.com --cname=bikramjitchatterjee.com
+```
+
+Then in GitHub → Settings → Pages → Custom domain, enter the domain and enable **Enforce HTTPS**. At your DNS provider add `A` records for the apex to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` and a `CNAME` for `www` → `chatterjee-bikramjit.github.io`.
+
+**If you rename the repository**, pass the new path: `npm run export:pages -- --base-path=/new-name`.
+
+Notes for the static version: images are served as-is (not auto-resized), so export portfolio images at sensible sizes (≤ 2400 px wide, WebP preferred). `docs/.nojekyll` must stay — it lets GitHub Pages serve the `_next/` asset folder.
 
 ---
 
@@ -99,53 +134,42 @@ All content lives in **`src/content/`**. Media files live in **`public/`**.
 
 ---
 
-## 3. Contact form & environment variables
+## 3. Contact form (Formspree)
 
-The form posts to `src/app/api/contact/route.ts`, which validates input (same Zod schema as the browser), applies spam protection (honeypot field, minimum time-on-page, per-IP rate limiting) and sends email **server-side** — API keys never reach the browser.
+The form validates input in the browser (Zod), blocks obvious bots (hidden honeypot field + minimum time on page) and posts directly to **Formspree**, which emails you. This works on GitHub Pages because no server is needed.
 
-| Variable | Required | Description |
-|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Recommended | Your public URL, e.g. `https://bikramjitchatterjee.com` (SEO, sitemap, OG). Falls back to the Vercel production URL. |
-| `RESEND_API_KEY` | Option A | API key from [resend.com](https://resend.com) |
-| `CONTACT_TO_EMAIL` | With Resend | Where messages are delivered (e.g. your Gmail) |
-| `CONTACT_FROM_EMAIL` | With Resend | Sender on a **domain verified in Resend**, e.g. `Portfolio <hello@yourdomain.com>`. `onboarding@resend.dev` works for testing only. |
-| `FORMSPREE_FORM_ID` | Option B | Form ID from [formspree.io](https://formspree.io) (used only if `RESEND_API_KEY` is empty) |
+1. Sign up at [formspree.io](https://formspree.io), create a form and set its notification email to `bikramjit.chatterjee91@gmail.com`.
+2. Copy the form ID (the part after `https://formspree.io/f/`) into `src/content/site.ts` → `contact.formspreeId`.
+3. Run `npm run export:pages`, commit and push. Submit a test message; Formspree asks you to confirm the first one.
+4. Recommended: in Formspree's form settings, restrict submissions to your site's domain and keep spam filtering on.
 
-Without a provider the form shows a friendly "email me directly" message (HTTP 503) — it never pretends to send.
+The form ID is public by design (it is not a secret). Until it is set, the form tells visitors to email you directly — it never pretends to send.
 
 ---
 
-## 4. Deploy to Vercel
+## 4. Alternative: deploy to Vercel
 
-1. Push this folder to a Git repository (GitHub/GitLab/Bitbucket) — or deploy directly with `npx vercel`.
-2. In Vercel: **Add New → Project → Import** the repository. Framework preset: **Next.js** (auto-detected). No build settings to change.
-3. **Settings → Environment Variables**: add the variables from section 3 (Production + Preview).
-4. Deploy. Every push to the main branch redeploys automatically.
-
-### Custom domain
-
-1. Vercel → Project → **Settings → Domains → Add** `yourdomain.com` (and `www.yourdomain.com`).
-2. At your registrar, add the DNS records Vercel shows (typically an `A` record `76.76.21.21` for the apex and a `CNAME` `cname.vercel-dns.com` for `www`). HTTPS is issued automatically.
-3. Set `NEXT_PUBLIC_SITE_URL=https://yourdomain.com` and redeploy.
-4. If using Resend, verify the same domain in Resend (DNS records) and set `CONTACT_FROM_EMAIL` to an address on it.
-5. Submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
+Vercel runs the regular Next.js build (`npm run build`) — no `docs/` folder needed. Import the repository in Vercel (works with private repos on the free plan), set `NEXT_PUBLIC_SITE_URL` to your domain, and deploy. Add a custom domain in Vercel → Settings → Domains. Submit `/sitemap.xml` in Google Search Console either way.
 
 ---
 
 ## 5. Project structure
 
 ```
+docs/                       ← GENERATED static HTML site published by GitHub Pages (don't edit by hand)
+scripts/
+  export-pages.mjs          builds src/ into docs/
+  preview-pages.mjs         local preview of docs/
 src/
-  app/                      routes, metadata, sitemap, robots, OG image, API route
+  app/                      routes, metadata, sitemap, robots
     page.tsx                home (Home · Experience · Portfolio · Contact)
     portfolio/              /portfolio, /portfolio/[category], /portfolio/[category]/[project]
-    api/contact/route.ts    secure email delivery
   components/
     home/  experience/  portfolio/  contact/  layout/  ui/
   content/                  ← all editable content (site, profile, experience, portfolio, types)
-  lib/                      helpers (portfolio queries, contact schema, theme, active section)
+  lib/                      helpers (portfolio queries, contact schema, SEO, theme, base path)
 public/
-  images/profile.jpg        profile photo
+  images/                   profile photo, social sharing image
   resume/                   downloadable resume PDF
   portfolio/                project media (one folder per category)
 ```
@@ -162,5 +186,5 @@ Typography: Poppins (headings) + Inter (body). Breakpoints: mobile < 768 px, tab
 
 - Real portfolio projects and media (currently sample placeholders)
 - Optional: location, availability status, Behance/Dribbble links, Calendly/Bookings URL (`site.ts`)
-- Email provider credentials (Resend or Formspree) and your domain
+- Formspree form ID (`site.ts` → `contact.formspreeId`) and, optionally, a custom domain
 - Optional: company logos for experience cards (`logo` field)

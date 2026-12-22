@@ -8,7 +8,7 @@ import type { PointerEvent } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { hero } from "@/content/profile";
 import { site } from "@/content/site";
-import { cn } from "@/lib/utils";
+import { cn, withBase } from "@/lib/utils";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -127,7 +127,7 @@ export function Hero() {
             <Link href="/#portfolio" className={buttonVariants({ size: "lg" })}>
               {hero.ctas.work} <ArrowRight aria-hidden="true" />
             </Link>
-            <a href={site.resume.href} download={site.resume.fileName} className={buttonVariants({ variant: "outline", size: "lg" })}>
+            <a href={withBase(site.resume.href)} download={site.resume.fileName} className={buttonVariants({ variant: "outline", size: "lg" })}>
               <Download aria-hidden="true" /> {hero.ctas.resume}
             </a>
             <Link href="/#contact" className={buttonVariants({ variant: "ghost", size: "lg" })}>
@@ -157,7 +157,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.2, ease }}
             className="relative mb-10 aspect-square w-[72%] overflow-hidden rounded-full border-[6px] border-surface shadow-xl"
           >
-            <Image src={site.photo.src} alt={site.photo.alt} fill priority sizes="(min-width: 768px) 320px, 70vw" className="scale-[1.04] object-cover" />
+            <Image src={withBase(site.photo.src)} alt={site.photo.alt} fill priority sizes="(min-width: 768px) 320px, 70vw" className="scale-[1.04] object-cover" />
           </motion.div>
 
           <motion.div
