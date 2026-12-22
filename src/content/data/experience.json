@@ -1,11 +1,12 @@
 {
   "items": [
     {
-      "slug": "carelon-global-solutions",
       "company": "Carelon Global Solutions",
       "role": "Creative/UX Lead",
+      "slug": "carelon-global-solutions",
       "start": "Apr 2023",
       "end": "Present",
+      "logo": "/uploads/crl_r_h_rgb_c.png",
       "summary": "Single point of contact for Global CIO creative communications, leading UX strategy and design for enterprise initiatives and AI-powered experiences.",
       "tags": [
         "UX Strategy",
@@ -50,9 +51,9 @@
       ]
     },
     {
-      "slug": "apnaklub",
       "company": "ApnaKlub",
       "role": "Senior UX & Graphic Designer",
+      "slug": "apnaklub",
       "start": "Feb 2022",
       "end": "Mar 2023",
       "summary": "Led a team of five designers delivering digital and print design, brand campaigns and product-launch creative across 15+ cities.",
@@ -109,9 +110,9 @@
       ]
     },
     {
-      "slug": "e-gmat",
       "company": "e-GMAT",
       "role": "Senior Graphic Designer",
+      "slug": "e-gmat",
       "start": "Feb 2020",
       "end": "Jan 2022",
       "summary": "Designed and optimised digital learning experiences using usability studies, A/B testing and motion graphics.",
@@ -172,9 +173,9 @@
       ]
     },
     {
-      "slug": "gmatwhiz",
       "company": "GMATWhiz",
       "role": "E-Learning Executive & Graphic Design",
+      "slug": "gmatwhiz",
       "start": "Jul 2019",
       "end": "Dec 2019",
       "summary": "Created multimedia learning assets and instructional videos using the ADDIE instructional design framework.",
@@ -217,9 +218,9 @@
       ]
     },
     {
-      "slug": "srastha-construction",
       "company": "Srastha Construction Pvt. Ltd.",
       "role": "3D Artist & Graphic Designer",
+      "slug": "srastha-construction",
       "start": "Jan 2014",
       "end": "May 2018",
       "summary": "Owned brand collaterals across print and digital and created 3D exterior and interior visualisations for customers.",
