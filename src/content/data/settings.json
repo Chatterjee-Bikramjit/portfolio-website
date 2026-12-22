@@ -6,15 +6,15 @@
   "location": "",
   "availability": "",
   "photo": {
-    "src": "/images/profile.jpg",
+    "src": "/uploads/profile.jpg",
     "alt": "Portrait of Bikramjit Chatterjee"
   },
   "resume": {
-    "src": "/resume/Bikramjit_Chatterjee_Resume.pdf",
+    "src": "/uploads/Bikramjit_Chatterjee_Resume.pdf",
     "fileName": "Bikramjit_Chatterjee_Resume.pdf"
   },
   "ogImage": {
-    "src": "/images/og-image.png",
+    "src": "/uploads/og-image.png",
     "alt": "Bikramjit Chatterjee — Lead Designer · UX & Creative Strategist"
   },
   "contact": {

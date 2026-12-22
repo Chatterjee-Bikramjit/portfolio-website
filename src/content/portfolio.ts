@@ -49,7 +49,7 @@ export const projects: Project[] = loadProjects();
 
 const sampleImage = (n: number, label: string) => ({
   type: "image" as const,
-  src: `/portfolio/_samples/sample-${n}.svg`,
+  src: `/uploads/samples/sample-${n}.svg`,
   alt: `Sample placeholder image ${n} for ${label} — replace with an actual project visual`,
 });
 

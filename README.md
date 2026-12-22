@@ -137,9 +137,8 @@ src/
     site.ts profile.ts experience.ts categories.ts portfolio.ts   loaders used by the components
   lib/                      helpers (portfolio queries, contact schema, SEO, theme, base path)
 public/
-  uploads/                  files uploaded through the admin panel
-  images/ resume/           profile photo, sharing image, resume PDF
-  portfolio/_samples/       sample placeholder artwork
+  uploads/                  all media: admin-panel uploads, profile photo, sharing image,
+                            resume PDF, samples/ (placeholder artwork)
 ```
 
 ### Design tokens

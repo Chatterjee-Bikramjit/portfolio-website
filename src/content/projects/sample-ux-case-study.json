@@ -8,7 +8,7 @@
   "isPlaceholder": true,
   "summary": "Sample placeholder showing the case-study layout. Replace with a real project from your portfolio.",
   "thumbnail": {
-    "src": "/portfolio/_samples/sample-1.svg",
+    "src": "/uploads/samples/sample-1.svg",
     "alt": "Sample placeholder image 1 for UX Designs — replace with an actual project visual"
   },
   "tools": [
@@ -57,7 +57,7 @@
       "bullets": [],
       "images": [
         {
-          "src": "/portfolio/_samples/sample-2.svg",
+          "src": "/uploads/samples/sample-2.svg",
           "alt": "Sample placeholder image 2 for User journey — replace with an actual project visual",
           "caption": ""
         }
@@ -68,7 +68,7 @@
       "bullets": [],
       "images": [
         {
-          "src": "/portfolio/_samples/sample-3.svg",
+          "src": "/uploads/samples/sample-3.svg",
           "alt": "Sample placeholder image 3 for Wireframes — replace with an actual project visual",
           "caption": ""
         }
@@ -84,7 +84,7 @@
       "bullets": [],
       "images": [
         {
-          "src": "/portfolio/_samples/sample-4.svg",
+          "src": "/uploads/samples/sample-4.svg",
           "alt": "Sample placeholder image 4 for High-fidelity UI — replace with an actual project visual",
           "caption": ""
         }
@@ -108,22 +108,22 @@
   },
   "gallery": [
     {
-      "src": "/portfolio/_samples/sample-1.svg",
+      "src": "/uploads/samples/sample-1.svg",
       "alt": "Sample placeholder image 1 for UX Designs — replace with an actual project visual",
       "caption": ""
     },
     {
-      "src": "/portfolio/_samples/sample-2.svg",
+      "src": "/uploads/samples/sample-2.svg",
       "alt": "Sample placeholder image 2 for UX Designs — replace with an actual project visual",
       "caption": ""
     },
     {
-      "src": "/portfolio/_samples/sample-3.svg",
+      "src": "/uploads/samples/sample-3.svg",
       "alt": "Sample placeholder image 3 for UX Designs — replace with an actual project visual",
       "caption": ""
     },
     {
-      "src": "/portfolio/_samples/sample-4.svg",
+      "src": "/uploads/samples/sample-4.svg",
       "alt": "Sample placeholder image 4 for UX Designs — replace with an actual project visual",
       "caption": ""
     }

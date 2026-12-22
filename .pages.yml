@@ -12,9 +12,6 @@ content:
     path: src/content/projects
     format: json
     filename: "{fields.slug}.json"
-    view:
-      fields: [title, category, featured]
-      primary: title
     fields:
       - name: title
         label: "Project title"
@@ -24,10 +21,7 @@ content:
         label: "URL slug"
         type: string
         required: true
-        pattern:
-          regex: "^[a-z0-9-]+$"
-          message: "Lowercase letters, numbers and dashes only (e.g. banking-app-redesign)."
-        description: "Used in the page address: /portfolio/<category>/<slug>/"
+        description: "Lowercase letters, numbers and dashes only (e.g. banking-app-redesign). Used in the page address."
       - name: category
         label: Category
         type: select
@@ -565,10 +559,7 @@ content:
             label: "URL slug"
             type: string
             required: true
-            pattern:
-              regex: "^[a-z0-9-]+$"
-              message: "Lowercase letters, numbers and dashes only."
-            description: "Page address: /portfolio/<slug>/. If you add or rename a slug, also update the category lists in .pages.yml."
+            description: "Lowercase letters, numbers and dashes only. If you add or rename a slug, also update the category lists in .pages.yml."
           - name: description
             label: Description
             type: text
