@@ -1,0 +1,49 @@
+{
+  "name": "Bikramjit Chatterjee",
+  "initials": "BC",
+  "designation": "Lead Designer · UX & Creative Strategist",
+  "shortTitle": "Lead Designer",
+  "location": "",
+  "availability": "",
+  "photo": {
+    "src": "/images/profile.jpg",
+    "alt": "Portrait of Bikramjit Chatterjee"
+  },
+  "resume": {
+    "src": "/resume/Bikramjit_Chatterjee_Resume.pdf",
+    "fileName": "Bikramjit_Chatterjee_Resume.pdf"
+  },
+  "ogImage": {
+    "src": "/images/og-image.png",
+    "alt": "Bikramjit Chatterjee — Lead Designer · UX & Creative Strategist"
+  },
+  "contact": {
+    "email": "bikramjit.chatterjee91@gmail.com",
+    "phone": "",
+    "schedulingUrl": "",
+    "formspreeId": ""
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/bikramjit-chatterjee-8832a9189/",
+    "adobePortfolio": "https://bikramjitc.myportfolio.com/",
+    "behance": "",
+    "dribbble": ""
+  },
+  "seo": {
+    "title": "Bikramjit Chatterjee — Lead Designer | UX/UI, Brand & Creative Strategy",
+    "description": "Portfolio of Bikramjit Chatterjee, a Lead Designer with 12+ years of experience across UX/UI design, brand strategy, executive communications, digital marketing and motion graphics.",
+    "keywords": [
+      "Bikramjit Chatterjee",
+      "Lead Designer",
+      "UX Designer",
+      "Product Designer",
+      "UI/UX Design",
+      "Creative Lead",
+      "Brand Strategy",
+      "Executive Presentations",
+      "Motion Graphics",
+      "Design Portfolio"
+    ]
+  },
+  "showSamplePlaceholders": true
+}

@@ -8,6 +8,7 @@ import { ProfileSidebar } from "@/components/home/profile-sidebar";
 import { CategoryCarousel } from "@/components/portfolio/category-carousel";
 import { SectionHeading } from "@/components/section-heading";
 import { experience } from "@/content/experience";
+import { sections } from "@/content/profile";
 import { site } from "@/content/site";
 import { getCategories } from "@/lib/portfolio";
 
@@ -50,23 +51,13 @@ export default function HomePage() {
 
           {/* ---------- WORK EXPERIENCE ---------- */}
           <section id="experience" aria-labelledby="experience-title">
-            <SectionHeading
-              id="experience-title"
-              eyebrow="Career journey"
-              title="Work Experience"
-              description="12+ years across healthcare, e-learning, FMCG and construction. Select a role to see responsibilities, initiatives and outcomes."
-            />
+            <SectionHeading id="experience-title" {...sections.experience} />
             <ExperienceSection items={experience} />
           </section>
 
           {/* ---------- PORTFOLIO ---------- */}
           <section id="portfolio" aria-labelledby="portfolio-title">
-            <SectionHeading
-              id="portfolio-title"
-              eyebrow="Selected creative work"
-              title="My Portfolio"
-              description="Fifteen disciplines, one design mindset. Browse a category to explore projects, process and outcomes."
-            />
+            <SectionHeading id="portfolio-title" {...sections.portfolio} />
             <CategoryCarousel categories={categories} />
             <div className="mt-8 text-center">
               <Link href="/portfolio" className="inline-flex items-center gap-1 font-semibold text-accent-ink hover:underline">
@@ -77,12 +68,7 @@ export default function HomePage() {
 
           {/* ---------- CONTACT ---------- */}
           <section id="contact" aria-labelledby="contact-title" className="pb-10">
-            <SectionHeading
-              id="contact-title"
-              eyebrow="Get in touch"
-              title="Contact Me"
-              description="Recruiters, hiring managers, creative leaders and collaborators — let's talk."
-            />
+            <SectionHeading id="contact-title" eyebrow={sections.contact.eyebrow} title={sections.contact.title} description={sections.contact.description} />
             <ContactSection />
           </section>
         </div>

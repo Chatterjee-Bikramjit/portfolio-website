@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "slug": "newsletters-playbooks",
+      "title": "Newsletters / Playbooks",
+      "description": "Editorial newsletters and playbooks that turn strategy into clear, scannable stories.",
+      "icon": "BookOpen"
+    },
+    {
+      "slug": "email-templates",
+      "title": "Email Templates",
+      "description": "Responsive, on-brand email templates designed for readability and engagement.",
+      "icon": "Mails"
+    },
+    {
+      "slug": "executive-decks",
+      "title": "Executive Decks / Presentations",
+      "description": "Executive presentations and capability decks with a strong narrative and visual hierarchy.",
+      "icon": "Presentation"
+    },
+    {
+      "slug": "infographics-dashboards",
+      "title": "Infographics & Dashboards",
+      "description": "Data visualisation and dashboards that make complex information easy to act on.",
+      "icon": "ChartColumn"
+    },
+    {
+      "slug": "push-notifications",
+      "title": "Push Notifications",
+      "description": "Concise, visual notification creatives designed to drive action.",
+      "icon": "Bell"
+    },
+    {
+      "slug": "ux-designs",
+      "title": "UX Designs",
+      "description": "User-centred product design — from research and journeys to wireframes, prototypes and UI.",
+      "icon": "MonitorSmartphone"
+    },
+    {
+      "slug": "motion-graphics",
+      "title": "Motion Graphics",
+      "description": "Motion design that explains ideas, guides attention and brings brands to life.",
+      "icon": "Clapperboard"
+    },
+    {
+      "slug": "leaflet-designs",
+      "title": "Leaflet Designs",
+      "description": "Print leaflets and brochures with clear information hierarchy.",
+      "icon": "FileText"
+    },
+    {
+      "slug": "article-collaterals",
+      "title": "Article Collaterals",
+      "description": "Visual assets that accompany articles and internal communications.",
+      "icon": "Newspaper"
+    },
+    {
+      "slug": "application-banners",
+      "title": "Application Banners",
+      "description": "In-app and web banners designed for clarity and conversion.",
+      "icon": "PanelsTopLeft"
+    },
+    {
+      "slug": "advertisement-campaigns",
+      "title": "Advertisement Campaigns",
+      "description": "Integrated campaign creative across digital and print touchpoints.",
+      "icon": "Megaphone"
+    },
+    {
+      "slug": "thumbnails",
+      "title": "Thumbnails",
+      "description": "Thumbnails designed and tested to improve click-through.",
+      "icon": "FileImage"
+    },
+    {
+      "slug": "digital-artwork",
+      "title": "Digital Artwork",
+      "description": "Digital painting, illustration and 3D visualisation.",
+      "icon": "Palette"
+    },
+    {
+      "slug": "social-media-posts",
+      "title": "Social Media Posts",
+      "description": "Platform-native social content that grows engagement.",
+      "icon": "Share2"
+    },
+    {
+      "slug": "video-editing",
+      "title": "Video Editing",
+      "description": "Edited video content — from instructional videos to brand stories.",
+      "icon": "Film"
+    }
+  ]
+}

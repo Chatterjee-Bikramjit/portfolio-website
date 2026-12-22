@@ -1,19 +1,21 @@
 import { CalendarClock, Mail, MapPin } from "lucide-react";
 import { activeSocials } from "@/components/social-links";
 import { buttonVariants } from "@/components/ui/button";
+import { sections } from "@/content/profile";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { ContactForm } from "./contact-form";
 
 export function ContactSection() {
   const scheduling = site.contact.schedulingUrl;
+  const text = sections.contact;
   return (
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="relative overflow-hidden rounded-[2rem] bg-[#222831] p-7 text-[#EEEEEE] shadow-card sm:p-10 dark:bg-surface">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-20 size-72 rounded-full bg-[radial-gradient(circle,rgb(0_173_181/0.35),transparent_65%)]" />
-        <h3 className="font-display text-2xl font-semibold text-white">Let&apos;s build something meaningful</h3>
+        <h3 className="font-display text-2xl font-semibold text-white">{text.panelTitle}</h3>
         <p className="mt-3 leading-relaxed text-[#D5D9DE]">
-          Whether you&apos;re hiring, building a product, or need a creative partner for a brand or communication challenge — I&apos;d love to hear from you.
+          {text.panelText}
         </p>
 
         <ul className="mt-8 space-y-4">
@@ -68,8 +70,8 @@ export function ContactSection() {
       </div>
 
       <div className="rounded-[2rem] border border-line bg-surface p-7 shadow-card sm:p-10">
-        <h3 className="font-display text-2xl font-semibold">Send a message</h3>
-        <p className="mt-2 mb-6 text-muted">I usually respond within a couple of business days.</p>
+        <h3 className="font-display text-2xl font-semibold">{text.formTitle}</h3>
+        <p className="mt-2 mb-6 text-muted">{text.formText}</p>
         <ContactForm />
       </div>
     </div>

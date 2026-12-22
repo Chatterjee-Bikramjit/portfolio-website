@@ -1,14 +1,19 @@
 /**
- * Content types. Everything editable on the site lives in /src/content and follows these shapes.
- * Icons are referenced by name (see src/components/icons.tsx → iconRegistry).
+ * Content types used by the components. Editable content lives in JSON under src/content/data and
+ * src/content/projects (managed by the Pages CMS admin panel) and is validated into these shapes by
+ * src/content/schema.ts. Icons are referenced by name (see src/components/icons.tsx → iconRegistry).
  */
 
-export type IconName =
-  | "BookOpen" | "Mails" | "Presentation" | "ChartColumn" | "Bell" | "MonitorSmartphone"
-  | "Clapperboard" | "FileText" | "Newspaper" | "PanelsTopLeft" | "Megaphone" | "FileImage"
-  | "Palette" | "Share2" | "Film" | "PenTool" | "BrainCircuit" | "Layers" | "Compass"
-  | "Lightbulb" | "Users" | "TrendingUp" | "Target" | "Workflow" | "Sparkles" | "Eye"
-  | "Gauge" | "Rocket" | "Award" | "GraduationCap" | "Building2" | "MousePointerClick";
+/** Keep in sync with the icon options in .pages.yml. */
+export const ICON_NAMES = [
+  "BookOpen", "Mails", "Presentation", "ChartColumn", "Bell", "MonitorSmartphone",
+  "Clapperboard", "FileText", "Newspaper", "PanelsTopLeft", "Megaphone", "FileImage",
+  "Palette", "Share2", "Film", "PenTool", "BrainCircuit", "Layers", "Compass",
+  "Lightbulb", "Users", "TrendingUp", "Target", "Workflow", "Sparkles", "Eye",
+  "Gauge", "Rocket", "Award", "GraduationCap", "Building2", "MousePointerClick",
+] as const;
+
+export type IconName = (typeof ICON_NAMES)[number];
 
 /* ---------- Media ---------- */
 

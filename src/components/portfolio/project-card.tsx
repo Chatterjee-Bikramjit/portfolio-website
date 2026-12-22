@@ -1,8 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { Project } from "@/content/types";
-import { categories } from "@/content/portfolio";
-import { projectHref } from "@/lib/portfolio";
+import { categories } from "@/content/categories";
+import { projectHref } from "@/lib/routes";
 import { PlaceholderArt } from "./placeholder-art";
 import { SmartImage } from "./smart-image";
 

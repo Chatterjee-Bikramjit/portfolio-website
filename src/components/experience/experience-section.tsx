@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { categories } from "@/content/portfolio";
+import { categories } from "@/content/categories";
 import type { Experience } from "@/content/types";
 import { withBase } from "@/lib/utils";
 

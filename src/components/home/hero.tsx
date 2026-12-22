@@ -56,6 +56,7 @@ export function Hero() {
     rawY.set((e.clientY - r.top) / r.height - 0.5);
   };
   const [firstName, ...rest] = site.name.split(" ");
+  const [badgeA, badgeB] = hero.badges.filter((b) => b.value);
 
   return (
     <div
@@ -160,24 +161,28 @@ export function Hero() {
             <Image src={withBase(site.photo.src)} alt={site.photo.alt} fill priority sizes="(min-width: 768px) 320px, 70vw" className="scale-[1.04] object-cover" />
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.7, ease }}
-            className="absolute top-[18%] left-0 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card sm:-left-2"
-          >
-            <p className="font-display text-2xl font-bold text-heading">12+</p>
-            <p className="text-xs text-muted">Years in design</p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.85, ease }}
-            className="absolute right-0 bottom-16 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card"
-          >
-            <p className="text-xs text-muted">Currently</p>
-            <p className="text-sm font-semibold text-heading">Creative/UX Lead</p>
-          </motion.div>
+          {badgeA && (
+            <motion.div
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.7, ease }}
+              className="absolute top-[18%] left-0 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card sm:-left-2"
+            >
+              <p className="font-display text-2xl font-bold text-heading">{badgeA.value}</p>
+              <p className="text-xs text-muted">{badgeA.label}</p>
+            </motion.div>
+          )}
+          {badgeB && (
+            <motion.div
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.85, ease }}
+              className="absolute right-0 bottom-16 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card"
+            >
+              <p className="text-xs text-muted">{badgeB.label}</p>
+              <p className="text-sm font-semibold text-heading">{badgeB.value}</p>
+            </motion.div>
+          )}
         </div>
       </div>
     </div>

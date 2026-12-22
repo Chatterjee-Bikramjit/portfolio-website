@@ -1,0 +1,903 @@
+# Admin panel configuration for Pages CMS (https://pagescms.org).
+# Sign in at https://app.pagescms.org with GitHub, install the app on this repository and open it.
+# Every save commits to the repository; the "Deploy to GitHub Pages" workflow then republishes the site.
+# Content is validated at build time by src/content/schema.ts — keep field names in sync with it.
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: projects
+    label: "Portfolio projects"
+    type: collection
+    path: src/content/projects
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [title, category, featured]
+      primary: title
+    fields:
+      - name: title
+        label: "Project title"
+        type: string
+        required: true
+      - name: slug
+        label: "URL slug"
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9-]+$"
+          message: "Lowercase letters, numbers and dashes only (e.g. banking-app-redesign)."
+        description: "Used in the page address: /portfolio/<category>/<slug>/"
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [newsletters-playbooks, email-templates, executive-decks, infographics-dashboards, push-notifications, ux-designs, motion-graphics, leaflet-designs, article-collaterals, application-banners, advertisement-campaigns, thumbnails, digital-artwork, social-media-posts, video-editing]
+      - name: type
+        label: "Project type"
+        type: string
+        description: "e.g. Mobile App, Executive Deck, Campaign"
+      - name: year
+        label: Year
+        type: string
+      - name: featured
+        label: "Feature on home page"
+        type: boolean
+        default: false
+      - name: isPlaceholder
+        label: "Sample placeholder (hide from search engines)"
+        type: boolean
+        default: false
+        description: "Leave off for real projects."
+      - name: summary
+        label: "Card summary"
+        type: text
+        required: true
+        description: "One or two sentences: the problem and the outcome."
+      - name: thumbnail
+        label: "Cover image"
+        type: object
+        fields:
+          - name: src
+            label: Image
+            type: image
+          - name: alt
+            label: "Alt text"
+            type: string
+            description: "Describe what the image shows (for screen readers and SEO)."
+      - name: tools
+        label: "Tools & skills"
+        type: string
+        list: true
+      - name: overview
+        label: "Project overview"
+        type: text
+      - name: brief
+        label: "Business objective / creative brief"
+        type: text
+      - name: approach
+        label: "Design approach"
+        type: text
+      - name: role
+        label: "My role & responsibilities"
+        type: string
+        list: true
+      - name: deliverables
+        label: Deliverables
+        type: string
+        list: true
+      - name: outcomes
+        label: "Outcomes & impact"
+        type: string
+        list: true
+        description: "Only verified, accurate outcomes."
+      - name: caseStudy
+        label: "UX case study sections (optional — empty sections are hidden)"
+        type: object
+        fields:
+          - name: problem
+            label: "Problem statement"
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: research
+            label: "Research & discovery"
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: personas
+            label: "User personas"
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: journey
+            label: "User journey"
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: wireframes
+            label: Wireframes
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: designSystem
+            label: "Design system"
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: hiFi
+            label: "High-fidelity UI"
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: prototype
+            label: Prototype
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: solution
+            label: "Final solution"
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+          - name: results
+            label: "Results & learnings"
+            type: object
+            fields:
+              - name: text
+                label: Text
+                type: text
+              - name: bullets
+                label: "Bullet points"
+                type: string
+                list: true
+              - name: images
+                label: Images
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Image
+                    type: image
+                    required: true
+                  - name: alt
+                    label: "Alt text"
+                    type: string
+                    required: true
+                    description: "Describe what the image shows."
+                  - name: caption
+                    label: "Caption (optional)"
+                    type: string
+      - name: gallery
+        label: "Final design showcase — images"
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: "Alt text"
+            type: string
+            required: true
+            description: "Describe what the image shows."
+          - name: caption
+            label: "Caption (optional)"
+            type: string
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: "Video file (MP4/WebM)"
+            type: file
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: poster
+            label: "Poster image"
+            type: image
+          - name: captionsFile
+            label: "Captions file (.vtt)"
+            type: file
+          - name: transcript
+            label: Transcript
+            type: text
+          - name: caption
+            label: Caption
+            type: string
+      - name: embeds
+        label: "Embedded videos / prototypes"
+        type: object
+        list: true
+        fields:
+          - name: url
+            label: "Embed URL"
+            type: string
+            required: true
+            description: "e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID or a Figma embed URL"
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: transcript
+            label: Transcript
+            type: text
+          - name: caption
+            label: Caption
+            type: string
+      - name: pdfs
+        label: "PDF documents"
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: "PDF file"
+            type: file
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+      - name: links
+        label: "Links (prototype, live site…)"
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: "Button label"
+            type: string
+            required: true
+          - name: href
+            label: URL
+            type: string
+            required: true
+  - name: experience
+    label: "Work experience"
+    type: file
+    path: src/content/data/experience.json
+    format: json
+    fields:
+      - name: items
+        label: "Roles (newest first)"
+        type: object
+        list: true
+        fields:
+          - name: company
+            label: Company
+            type: string
+            required: true
+          - name: role
+            label: "Job title"
+            type: string
+            required: true
+          - name: slug
+            label: ID
+            type: string
+            required: true
+            description: "Unique, lowercase with dashes (e.g. carelon-global-solutions)."
+          - name: start
+            label: "Start (e.g. Apr 2023)"
+            type: string
+          - name: end
+            label: "End (e.g. Present)"
+            type: string
+          - name: location
+            label: Location
+            type: string
+          - name: logo
+            label: "Company logo"
+            type: image
+          - name: summary
+            label: "Card summary"
+            type: text
+          - name: tags
+            label: "Skill tags (card)"
+            type: string
+            list: true
+          - name: overview
+            label: "Role overview"
+            type: text
+          - name: responsibilities
+            label: "Key responsibilities"
+            type: text
+            list: true
+          - name: initiatives
+            label: "Major projects & initiatives"
+            type: text
+            list: true
+          - name: achievements
+            label: "Key achievements"
+            type: text
+            list: true
+          - name: metrics
+            label: "Measurable outcomes (stat chips)"
+            type: object
+            list: true
+            fields:
+              - name: value
+                label: Value
+                type: string
+              - name: label
+                label: Label
+                type: string
+          - name: capabilities
+            label: "Capabilities applied"
+            type: string
+            list: true
+          - name: relatedCategories
+            label: "Related portfolio categories"
+            type: select
+            options:
+              values: [newsletters-playbooks, email-templates, executive-decks, infographics-dashboards, push-notifications, ux-designs, motion-graphics, leaflet-designs, article-collaterals, application-banners, advertisement-campaigns, thumbnails, digital-artwork, social-media-posts, video-editing]
+              multiple: true
+  - name: categories
+    label: "Portfolio categories"
+    type: file
+    path: src/content/data/categories.json
+    format: json
+    fields:
+      - name: items
+        label: "Categories (in display order)"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: slug
+            label: "URL slug"
+            type: string
+            required: true
+            pattern:
+              regex: "^[a-z0-9-]+$"
+              message: "Lowercase letters, numbers and dashes only."
+            description: "Page address: /portfolio/<slug>/. If you add or rename a slug, also update the category lists in .pages.yml."
+          - name: description
+            label: Description
+            type: text
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [BookOpen, Mails, Presentation, ChartColumn, Bell, MonitorSmartphone, Clapperboard, FileText, Newspaper, PanelsTopLeft, Megaphone, FileImage, Palette, Share2, Film, PenTool, BrainCircuit, Layers, Compass, Lightbulb, Users, TrendingUp, Target, Workflow, Sparkles, Eye, Gauge, Rocket, Award, GraduationCap, Building2, MousePointerClick]
+            description: "Icon shown on the card (Lucide icon name)."
+          - name: cover
+            label: "Cover image (optional — generated artwork is used if empty)"
+            type: object
+            fields:
+              - name: src
+                label: Image
+                type: image
+              - name: alt
+                label: "Alt text"
+                type: string
+                description: "Describe what the image shows (for screen readers and SEO)."
+  - name: profile
+    label: "Home page & profile"
+    type: file
+    path: src/content/data/profile.json
+    format: json
+    fields:
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - name: greeting
+            label: Greeting
+            type: string
+          - name: headline
+            label: "Headline lines"
+            type: string
+            list: true
+            description: "The second line is highlighted in teal."
+          - name: intro
+            label: Introduction
+            type: text
+          - name: ctas
+            label: "Button labels"
+            type: object
+            fields:
+              - name: work
+                label: "Explore work"
+                type: string
+              - name: resume
+                label: "Download resume"
+                type: string
+              - name: connect
+                label: Contact
+                type: string
+          - name: badges
+            label: "Floating badges next to the photo (first two are shown)"
+            type: object
+            list: true
+            fields:
+              - name: value
+                label: Value
+                type: string
+              - name: label
+                label: Label
+                type: string
+      - name: quickFacts
+        label: "Quick facts (About card & sidebar)"
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Value
+            type: string
+          - name: label
+            label: Label
+            type: string
+      - name: about
+        label: "About me"
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+      - name: expertise
+        label: "Areas of expertise"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [BookOpen, Mails, Presentation, ChartColumn, Bell, MonitorSmartphone, Clapperboard, FileText, Newspaper, PanelsTopLeft, Megaphone, FileImage, Palette, Share2, Film, PenTool, BrainCircuit, Layers, Compass, Lightbulb, Users, TrendingUp, Target, Workflow, Sparkles, Eye, Gauge, Rocket, Award, GraduationCap, Building2, MousePointerClick]
+            description: "Icon shown on the card (Lucide icon name)."
+      - name: process
+        label: "Core design capabilities (process steps)"
+        type: object
+        list: true
+        fields:
+          - name: step
+            label: "Step number"
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [BookOpen, Mails, Presentation, ChartColumn, Bell, MonitorSmartphone, Clapperboard, FileText, Newspaper, PanelsTopLeft, Megaphone, FileImage, Palette, Share2, Film, PenTool, BrainCircuit, Layers, Compass, Lightbulb, Users, TrendingUp, Target, Workflow, Sparkles, Eye, Gauge, Rocket, Award, GraduationCap, Building2, MousePointerClick]
+            description: "Icon shown on the card (Lucide icon name)."
+      - name: highlights
+        label: "Key career highlights"
+        type: object
+        list: true
+        description: "Only verified numbers."
+        fields:
+          - name: value
+            label: "Value (e.g. +35%)"
+            type: string
+          - name: label
+            label: "What it measures"
+            type: string
+          - name: context
+            label: "Context (company / project)"
+            type: string
+      - name: tools
+        label: "Tools & technologies"
+        type: object
+        list: true
+        fields:
+          - name: group
+            label: "Group name"
+            type: string
+          - name: items
+            label: Tools
+            type: string
+            list: true
+      - name: sidebarSkills
+        label: "Core skills (sidebar)"
+        type: string
+        list: true
+      - name: certifications
+        label: Certifications
+        type: string
+        list: true
+      - name: education
+        label: Education
+        type: string
+        list: true
+      - name: sections
+        label: "Section headings"
+        type: object
+        fields:
+          - name: experience
+            label: "Work experience section"
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: description
+                label: Description
+                type: text
+          - name: portfolio
+            label: "Portfolio section"
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: description
+                label: Description
+                type: text
+          - name: contact
+            label: "Contact section"
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: description
+                label: Description
+                type: text
+              - name: panelTitle
+                label: "Left panel title"
+                type: string
+              - name: panelText
+                label: "Left panel text"
+                type: text
+              - name: formTitle
+                label: "Form title"
+                type: string
+              - name: formText
+                label: "Form subtitle"
+                type: string
+  - name: settings
+    label: "Site settings"
+    type: file
+    path: src/content/data/settings.json
+    format: json
+    fields:
+      - name: name
+        label: "Full name"
+        type: string
+        required: true
+      - name: initials
+        label: "Initials (logo)"
+        type: string
+        required: true
+      - name: designation
+        label: "Designation (hero)"
+        type: string
+      - name: shortTitle
+        label: "Short title (sidebar)"
+        type: string
+      - name: location
+        label: "Location (optional)"
+        type: string
+      - name: availability
+        label: "Availability status (optional)"
+        type: string
+        description: "e.g. Open to new opportunities"
+      - name: photo
+        label: "Profile photo"
+        type: object
+        fields:
+          - name: src
+            label: Image
+            type: image
+          - name: alt
+            label: "Alt text"
+            type: string
+            description: "Describe what the image shows (for screen readers and SEO)."
+      - name: resume
+        label: Resume
+        type: object
+        fields:
+          - name: src
+            label: "Resume PDF"
+            type: file
+          - name: fileName
+            label: "Download file name"
+            type: string
+            description: "e.g. Bikramjit_Chatterjee_Resume.pdf"
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: email
+            label: Email
+            type: string
+            required: true
+          - name: phone
+            label: "Phone (not shown publicly)"
+            type: string
+          - name: schedulingUrl
+            label: "Calendly / Microsoft Bookings link"
+            type: string
+            description: "If empty, 'Schedule a Call' opens an email instead."
+          - name: formspreeId
+            label: "Formspree form ID"
+            type: string
+            description: "The part after https://formspree.io/f/ — enables the contact form."
+      - name: social
+        label: "Social profiles (leave empty to hide)"
+        type: object
+        fields:
+          - name: linkedin
+            label: "LinkedIn URL"
+            type: string
+          - name: adobePortfolio
+            label: "Adobe Portfolio URL"
+            type: string
+          - name: behance
+            label: "Behance URL"
+            type: string
+          - name: dribbble
+            label: "Dribbble URL"
+            type: string
+      - name: seo
+        label: "Search engines & sharing"
+        type: object
+        fields:
+          - name: title
+            label: "Page title"
+            type: string
+            required: true
+          - name: description
+            label: "Meta description"
+            type: text
+          - name: keywords
+            label: Keywords
+            type: string
+            list: true
+      - name: ogImage
+        label: "Social sharing image (1200×630)"
+        type: object
+        fields:
+          - name: src
+            label: Image
+            type: image
+          - name: alt
+            label: "Alt text"
+            type: string
+            description: "Describe what the image shows (for screen readers and SEO)."
+      - name: showSamplePlaceholders
+        label: "Show sample placeholders in empty categories"
+        type: boolean
+        default: true

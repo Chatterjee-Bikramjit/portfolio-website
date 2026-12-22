@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Builds the site as plain static HTML/CSS/JS into ./docs for GitHub Pages.
+ * Builds the site as plain static HTML/CSS/JS into ./docs (used by the GitHub Actions deploy workflow
+ * and for local previews; docs/ is not committed).
  *
  *   npm run export:pages
  *       → https://chatterjee-bikramjit.github.io/portfolio-website/
@@ -45,4 +46,4 @@ writeFileSync(join(docsDir, ".nojekyll"), "");
 if (cname) writeFileSync(join(docsDir, "CNAME"), `${cname}\n`);
 rmSync(outDir, { recursive: true, force: true });
 
-console.log(`\n✓ Static site written to ./docs — commit it and push. GitHub Pages: Settings → Pages → Deploy from branch → main /docs\n`);
+console.log(`\n✓ Static site written to ./docs — preview it with "npm run preview:pages". (GitHub Actions builds and deploys this automatically on push.)\n`);
