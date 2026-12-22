@@ -896,3 +896,7 @@ content:
         label: "Show sample placeholders in empty categories"
         type: boolean
         default: true
+      - name: samplesPerCategory
+        label: "Sample placeholders per category"
+        type: number
+        description: "How many sample cards an empty category shows (1–12). They disappear once the category has a real project."

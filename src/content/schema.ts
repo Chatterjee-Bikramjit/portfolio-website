@@ -50,6 +50,13 @@ export const settingsSchema = z.object({
   social: z.object({ linkedin: str, adobePortfolio: str, behance: str, dribbble: str }),
   seo: z.object({ title: required("SEO title"), description: str, keywords: strList }),
   showSamplePlaceholders: bool,
+  samplesPerCategory: z
+    .union([z.number(), z.string()])
+    .nullish()
+    .transform((v) => {
+      const n = Math.round(Number(v));
+      return v === "" || v == null || !Number.isFinite(n) ? 6 : Math.min(12, Math.max(1, n));
+    }),
 });
 
 /* ---------- Home page / profile ---------- */

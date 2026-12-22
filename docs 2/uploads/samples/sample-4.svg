@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Sample placeholder image">
+<rect width="1600" height="1000" fill="#00ADB5"/>
+<circle cx="560" cy="460" r="260" fill="#0b8f96"/>
+<rect x="760" y="260" width="460" height="460" rx="60" fill="#222831" opacity=".9" transform="rotate(12 990 490)"/>
+<path d="M300 780 L520 560 L700 780 Z" fill="#FFFFFF" opacity=".85"/>
+<circle cx="1260" cy="240" r="60" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+<rect x="40" y="900" width="720" height="64" rx="32" fill="#FFFFFF" opacity=".9"/>
+<text x="400" y="942" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#00ADB5" letter-spacing="2">SAMPLE PLACEHOLDER · VISUAL</text>
+</svg>

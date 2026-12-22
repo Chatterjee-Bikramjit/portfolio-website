@@ -40,5 +40,6 @@
     "src": "/uploads/og-image.png",
     "alt": "Bikramjit Chatterjee — Lead Designer · UX & Creative Strategist"
   },
-  "showSamplePlaceholders": true
+  "showSamplePlaceholders": true,
+  "samplesPerCategory": 6
 }

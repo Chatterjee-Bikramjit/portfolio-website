@@ -53,29 +53,41 @@ const sampleImage = (n: number, label: string) => ({
   alt: `Sample placeholder image ${n} for ${label} — replace with an actual project visual`,
 });
 
-/** Generates two clearly labelled sample cards for a category without real projects. */
-function samplesFor(category: PortfolioCategory): Project[] {
-  return [1, 2].map((n) => ({
-    slug: `sample-${n}`,
-    title: `${category.title} — Sample ${n}`,
-    category: category.slug,
-    type: "Sample placeholder",
-    tools: [],
-    summary: "Sample placeholder — replace with an actual project.",
-    thumbnail: sampleImage(((n + category.slug.length) % 4) + 1, category.title),
-    isPlaceholder: true,
-    overview: "This is a sample placeholder. Add a real project in the admin panel to replace it.",
-    gallery: [sampleImage(((n + category.slug.length) % 4) + 1, category.title), sampleImage(((n + category.slug.length + 1) % 4) + 1, category.title)],
-  }));
+/**
+ * Generates clearly labelled sample cards for a category without real projects.
+ * Numbering continues after any named sample projects (e.g. "Sample UX Case Study") in that category.
+ */
+function samplesFor(category: PortfolioCategory, count: number, taken: Set<string>): Project[] {
+  const out: Project[] = [];
+  for (let n = 1; out.length < count; n++) {
+    const slug = `sample-${n}`;
+    if (taken.has(slug)) continue;
+    const img = ((n + category.slug.length) % 4) + 1;
+    out.push({
+      slug,
+      title: `${category.title} — Sample ${n}`,
+      category: category.slug,
+      type: "Sample placeholder",
+      tools: [],
+      summary: "Sample placeholder — replace with an actual project.",
+      thumbnail: sampleImage(img, category.title),
+      isPlaceholder: true,
+      overview: "This is a sample placeholder. Add a real project in the admin panel to replace it.",
+      gallery: [sampleImage(img, category.title), sampleImage((img % 4) + 1, category.title)],
+    });
+  }
+  return out;
 }
 
 export function getAllProjects(): Project[] {
   const real = projects.filter((p) => !p.isPlaceholder);
   if (!site.showSamplePlaceholders) return real;
+  const perCategory = site.samplesPerCategory;
   const samples = categories.flatMap((c) => {
     if (real.some((p) => p.category === c.slug)) return [];
-    const explicit = projects.filter((p) => p.isPlaceholder && p.category === c.slug);
-    return explicit.length ? explicit : samplesFor(c);
+    const named = projects.filter((p) => p.isPlaceholder && p.category === c.slug);
+    const generated = samplesFor(c, Math.max(0, perCategory - named.length), new Set(named.map((p) => p.slug)));
+    return [...named, ...generated];
   });
   return [...real, ...samples];
 }
