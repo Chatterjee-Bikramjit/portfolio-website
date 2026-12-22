@@ -136,6 +136,10 @@ export const projectFileSchema = z
     type: str,
     year: optStr,
     featured: bool,
+    featuredOrder: z
+      .union([z.number(), z.string()])
+      .nullish()
+      .transform((v) => (v === "" || v == null || Number.isNaN(Number(v)) ? undefined : Number(v))),
     isPlaceholder: bool,
     summary: str,
     thumbnail: imageRef,
@@ -183,6 +187,7 @@ export const projectFileSchema = z
         summary: p.summary,
         thumbnail: p.thumbnail,
         featured: p.featured,
+        featuredOrder: p.featuredOrder,
         isPlaceholder: p.isPlaceholder,
         overview: p.overview,
         brief: p.brief,

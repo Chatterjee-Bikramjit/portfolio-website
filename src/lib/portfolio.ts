@@ -14,17 +14,33 @@ export function getCategories(): CategoryWithCount[] {
 
 export const getCategory = (slug: string) => getCategories().find((c) => c.slug === slug);
 
-export const getProjectsByCategory = (slug: string) => getAllProjects().filter((p) => p.category === slug);
+/** Projects in a category: real before samples, then by Featured position, then title. */
+export const getProjectsByCategory = (slug: string) =>
+  getAllProjects()
+    .filter((p) => p.category === slug)
+    .sort(
+      (a, b) =>
+        Number(Boolean(a.isPlaceholder)) - Number(Boolean(b.isPlaceholder)) ||
+        (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER) ||
+        a.title.localeCompare(b.title),
+    );
 
 export const getProject = (category: string, slug: string) =>
   getAllProjects().find((p) => p.category === category && p.slug === slug);
 
+/**
+ * Home page "Featured Case Studies": featured projects ordered by Featured position (real projects before
+ * samples), then other real projects, then any remaining samples to fill the slots.
+ */
 export const getFeaturedProjects = (limit = 3) => {
   const all = getAllProjects();
-  const featured = all.filter((p) => p.featured && !p.isPlaceholder);
-  const fill = all.filter((p) => !featured.includes(p) && (p.featured || !p.isPlaceholder));
-  const placeholders = all.filter((p) => p.isPlaceholder && !fill.includes(p));
-  return [...featured, ...fill, ...placeholders].slice(0, limit);
+  const position = (p: (typeof all)[number]) => p.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+  const featured = all
+    .filter((p) => p.featured)
+    .sort((a, b) => Number(Boolean(a.isPlaceholder)) - Number(Boolean(b.isPlaceholder)) || position(a) - position(b));
+  const otherReal = all.filter((p) => !p.featured && !p.isPlaceholder);
+  const otherSamples = all.filter((p) => !p.featured && p.isPlaceholder);
+  return [...featured, ...otherReal, ...otherSamples].slice(0, limit);
 };
 
 export { projectHref } from "./routes";

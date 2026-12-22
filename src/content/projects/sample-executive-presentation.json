@@ -1,0 +1,48 @@
+{
+  "slug": "sample-executive-presentation",
+  "title": "Sample Executive Presentation",
+  "category": "executive-decks",
+  "type": "Executive Deck",
+  "year": "",
+  "featured": true,
+  "featuredOrder": 3,
+  "isPlaceholder": true,
+  "summary": "Sample placeholder for an executive presentation. Replace with an approved, sanitised deck from your work.",
+  "thumbnail": {
+    "src": "/uploads/samples/sample-3.svg",
+    "alt": "Sample placeholder image for Executive Decks / Presentations — replace with an actual slide"
+  },
+  "tools": [],
+  "overview": "Sample placeholder. Describe the audience, the purpose of the presentation and the story it needed to tell.",
+  "brief": "Sample placeholder. What did leadership need to understand or decide?",
+  "approach": "Sample placeholder. How you structured the narrative, visual hierarchy and data visualisation.",
+  "role": [
+    "Sample placeholder — e.g. Narrative structure",
+    "Presentation design",
+    "Data visualisation"
+  ],
+  "deliverables": [
+    "Sample placeholder — executive deck",
+    "Infographics"
+  ],
+  "outcomes": [
+    "Sample placeholder — add a verified outcome."
+  ],
+  "caseStudy": {},
+  "gallery": [
+    {
+      "src": "/uploads/samples/sample-3.svg",
+      "alt": "Sample placeholder slide 1 — replace with an actual slide",
+      "caption": ""
+    },
+    {
+      "src": "/uploads/samples/sample-1.svg",
+      "alt": "Sample placeholder slide 2 — replace with an actual slide",
+      "caption": ""
+    }
+  ],
+  "videos": [],
+  "embeds": [],
+  "pdfs": [],
+  "links": []
+}

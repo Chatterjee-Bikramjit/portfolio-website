@@ -1,0 +1,136 @@
+{
+  "slug": "sample-ux-case-study-2",
+  "title": "Sample UX Case Study 2",
+  "category": "ux-designs",
+  "type": "Case Study Template",
+  "year": "",
+  "featured": true,
+  "featuredOrder": 2,
+  "isPlaceholder": true,
+  "summary": "Second sample placeholder showing the case-study layout. Replace with a real UX project from your portfolio.",
+  "thumbnail": {
+    "src": "/uploads/samples/sample-2.svg",
+    "alt": "Sample placeholder image 2 for UX Designs — replace with an actual project visual"
+  },
+  "tools": [
+    "Figma",
+    "Miro",
+    "FigJam"
+  ],
+  "overview": "Sample placeholder. Summarise the product, the users and the context of the project in two or three sentences.",
+  "brief": "Sample placeholder. Describe the business objective or creative brief.",
+  "approach": "Sample placeholder. Explain how you approached the problem and why.",
+  "role": [
+    "Sample placeholder — e.g. UX research",
+    "Interaction design",
+    "Prototyping"
+  ],
+  "deliverables": [
+    "Sample placeholder — journey map",
+    "Wireframes",
+    "High-fidelity UI",
+    "Prototype"
+  ],
+  "outcomes": [
+    "Sample placeholder — add a verified outcome, e.g. task completion or adoption change."
+  ],
+  "caseStudy": {
+    "problem": {
+      "text": "Sample placeholder. What problem were users facing, and why did it matter to the business?",
+      "bullets": [],
+      "images": []
+    },
+    "research": {
+      "text": "Sample placeholder. Methods used and the key insights they revealed.",
+      "bullets": [
+        "Insight 1",
+        "Insight 2"
+      ],
+      "images": []
+    },
+    "personas": {
+      "text": "Sample placeholder. Who are the primary users?",
+      "bullets": [],
+      "images": []
+    },
+    "journey": {
+      "text": "Sample placeholder. Key moments, pain points and opportunities.",
+      "bullets": [],
+      "images": [
+        {
+          "src": "/uploads/samples/sample-2.svg",
+          "alt": "Sample placeholder image 2 for User journey — replace with an actual project visual",
+          "caption": ""
+        }
+      ]
+    },
+    "wireframes": {
+      "text": "",
+      "bullets": [],
+      "images": [
+        {
+          "src": "/uploads/samples/sample-3.svg",
+          "alt": "Sample placeholder image 3 for Wireframes — replace with an actual project visual",
+          "caption": ""
+        }
+      ]
+    },
+    "designSystem": {
+      "text": "Sample placeholder. Components, tokens and accessibility decisions.",
+      "bullets": [],
+      "images": []
+    },
+    "hiFi": {
+      "text": "",
+      "bullets": [],
+      "images": [
+        {
+          "src": "/uploads/samples/sample-4.svg",
+          "alt": "Sample placeholder image 4 for High-fidelity UI — replace with an actual project visual",
+          "caption": ""
+        }
+      ]
+    },
+    "prototype": {
+      "text": "Sample placeholder. Link an interactive prototype below.",
+      "bullets": [],
+      "images": []
+    },
+    "solution": {
+      "text": "Sample placeholder. Describe the final solution.",
+      "bullets": [],
+      "images": []
+    },
+    "results": {
+      "text": "Sample placeholder. Measured results and what you learned.",
+      "bullets": [],
+      "images": []
+    }
+  },
+  "gallery": [
+    {
+      "src": "/uploads/samples/sample-1.svg",
+      "alt": "Sample placeholder image 1 for UX Designs — replace with an actual project visual",
+      "caption": ""
+    },
+    {
+      "src": "/uploads/samples/sample-2.svg",
+      "alt": "Sample placeholder image 2 for UX Designs — replace with an actual project visual",
+      "caption": ""
+    },
+    {
+      "src": "/uploads/samples/sample-3.svg",
+      "alt": "Sample placeholder image 3 for UX Designs — replace with an actual project visual",
+      "caption": ""
+    },
+    {
+      "src": "/uploads/samples/sample-4.svg",
+      "alt": "Sample placeholder image 4 for UX Designs — replace with an actual project visual",
+      "caption": ""
+    }
+  ],
+  "videos": [],
+  "embeds": [],
+  "pdfs": [],
+  "links": []
+}

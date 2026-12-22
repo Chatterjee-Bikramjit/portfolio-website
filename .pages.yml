@@ -39,6 +39,10 @@ content:
         label: "Feature on home page"
         type: boolean
         default: false
+      - name: featuredOrder
+        label: "Featured position"
+        type: number
+        description: "Order under 'Featured Case Studies' on the home page (1 = first). Leave empty to show after numbered ones."
       - name: isPlaceholder
         label: "Sample placeholder (hide from search engines)"
         type: boolean

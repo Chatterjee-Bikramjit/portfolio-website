@@ -5,6 +5,7 @@
   "type": "Case Study Template",
   "year": "",
   "featured": true,
+  "featuredOrder": 1,
   "isPlaceholder": true,
   "summary": "Sample placeholder showing the case-study layout. Replace with a real project from your portfolio.",
   "thumbnail": {

@@ -96,6 +96,8 @@ export type Project = {
   summary: string;
   thumbnail?: ImageMedia;
   featured?: boolean;
+  /** Position among featured projects on the home page (1 = first). Real projects always come before samples. */
+  featuredOrder?: number;
   /** Marks sample content. Placeholder projects show a badge and are excluded from the sitemap. */
   isPlaceholder?: boolean;
   overview?: string;
