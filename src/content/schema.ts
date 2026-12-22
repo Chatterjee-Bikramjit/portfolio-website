@@ -40,7 +40,13 @@ export const settingsSchema = z.object({
   photo: z.object({ src: required("Profile photo"), alt: str }),
   resume: z.object({ src: str, fileName: str }),
   ogImage: z.object({ src: str, alt: str }),
-  contact: z.object({ email: required("Email"), phone: str, schedulingUrl: str, formspreeId: str }),
+  contact: z.object({
+    email: required("Email"),
+    phone: str,
+    schedulingUrl: str,
+    // Accept either the ID ("xqpbgapn") or the full endpoint URL ("https://formspree.io/f/xqpbgapn").
+    formspreeId: str.transform((v) => v.replace(/^.*\/f\//, "").replace(/[/?#].*$/, "")),
+  }),
   social: z.object({ linkedin: str, adobePortfolio: str, behance: str, dribbble: str }),
   seo: z.object({ title: required("SEO title"), description: str, keywords: strList }),
   showSamplePlaceholders: bool,
