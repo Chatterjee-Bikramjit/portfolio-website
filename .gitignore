@@ -9,4 +9,6 @@ next-env.d.ts
 .env*.local
 .DS_Store
 npm-debug.log*
-docs
+# Generated static export (and OneDrive duplicates such as "docs 2")
+/docs*/
+/out*/
