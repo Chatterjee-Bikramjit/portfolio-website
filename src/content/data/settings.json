@@ -3,8 +3,7 @@
   "initials": "BC",
   "designation": "Lead Designer · UX & Creative Strategist",
   "shortTitle": "Lead Designer",
-  "location": "",
-  "availability": "",
+  "location": "Gurugram",
   "photo": {
     "src": "/uploads/profile.jpg",
     "alt": "Portrait of Bikramjit Chatterjee"
@@ -13,21 +12,13 @@
     "src": "/uploads/Bikramjit_Chatterjee_Resume.pdf",
     "fileName": "Bikramjit_Chatterjee_Resume.pdf"
   },
-  "ogImage": {
-    "src": "/uploads/og-image.png",
-    "alt": "Bikramjit Chatterjee — Lead Designer · UX & Creative Strategist"
-  },
   "contact": {
     "email": "bikramjit.chatterjee91@gmail.com",
-    "phone": "",
-    "schedulingUrl": "",
-    "formspreeId": ""
+    "formspreeId": "https://formspree.io/f/xqpbgapn"
   },
   "social": {
     "linkedin": "https://www.linkedin.com/in/bikramjit-chatterjee-8832a9189/",
-    "adobePortfolio": "https://bikramjitc.myportfolio.com/",
-    "behance": "",
-    "dribbble": ""
+    "adobePortfolio": "https://bikramjitc.myportfolio.com/"
   },
   "seo": {
     "title": "Bikramjit Chatterjee — Lead Designer | UX/UI, Brand & Creative Strategy",
@@ -44,6 +35,10 @@
       "Motion Graphics",
       "Design Portfolio"
     ]
+  },
+  "ogImage": {
+    "src": "/uploads/profile.jpg",
+    "alt": "Bikramjit Chatterjee — Lead Designer · UX & Creative Strategist"
   },
   "showSamplePlaceholders": true
 }
