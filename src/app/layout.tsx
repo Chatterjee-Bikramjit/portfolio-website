@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
+import { InteractiveGrid } from "@/components/interactive-grid";
 import { Footer } from "@/components/layout/footer";
 import { MobileHeader } from "@/components/layout/mobile-header";
 import { NavRail } from "@/components/layout/nav-rail";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to main content
         </a>
+        <InteractiveGrid />
         <Providers>
           <MobileHeader />
           <NavRail />
